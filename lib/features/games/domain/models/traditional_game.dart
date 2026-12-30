@@ -14,6 +14,7 @@ class TraditionalGame {
     required this.description,
     required this.icon,
     required this.accentTone,
+    this.alsoKnownAs,
     this.isFeatured = false,
   });
 
@@ -27,6 +28,7 @@ class TraditionalGame {
   final String description;
   final IconData icon;
   final GameAccentTone accentTone;
+  final String? alsoKnownAs;
   final bool isFeatured;
 }
 

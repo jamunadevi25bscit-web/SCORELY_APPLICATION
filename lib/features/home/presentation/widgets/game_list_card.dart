@@ -162,6 +162,13 @@ Future<void> showGamePreviewSheet(BuildContext context, TraditionalGame game) {
                           '${game.region} • ${game.category}',
                           style: theme.textTheme.bodySmall,
                         ),
+                        if (game.alsoKnownAs != null)
+                          Text(
+                            'Also known as: ${game.alsoKnownAs}',
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
                       ],
                     ),
                   ),

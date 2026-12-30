@@ -7,6 +7,7 @@ import '../../../../core/constants/app_constants.dart';
 import '../../../../core/widgets/scorely_logo.dart';
 import '../../../games/data/sample_games.dart';
 import '../../../games/domain/models/traditional_game.dart';
+import '../../../games/presentation/screens/games_screen.dart';
 import '../../providers/app_state_provider.dart';
 import '../widgets/featured_game_card.dart';
 import '../widgets/game_list_card.dart';
@@ -85,10 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   setState(() => _selectedCategory = category),
               onExplorePressed: () => _selectTab(1),
             ),
-            _ExploreTabContent(
-              games: SampleGames.all,
-              onGameTap: (game) => showGamePreviewSheet(context, game),
-            ),
+            const GamesScreen(),
             const _PlaceholderTabContent(
               icon: AppIcons.stats,
               title: 'Score Tracker',
@@ -349,42 +347,6 @@ class _HomeTabContent extends StatelessWidget {
               ),
             ),
           ),
-      ],
-    );
-  }
-}
-
-class _ExploreTabContent extends StatelessWidget {
-  const _ExploreTabContent({
-    required this.games,
-    required this.onGameTap,
-  });
-
-  final List<TraditionalGame> games;
-  final ValueChanged<TraditionalGame> onGameTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return ListView(
-      padding: const EdgeInsets.all(AppConstants.spacingMd),
-      children: [
-        Text('Explore Traditional Games', style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 4),
-        Text(
-          'Browse ${games.length} classic games preserved across India.',
-          style: theme.textTheme.bodySmall,
-        ),
-        const SizedBox(height: AppConstants.spacingMd),
-        ...games.map(
-          (game) => Padding(
-            padding: const EdgeInsets.only(bottom: AppConstants.spacingSm + 2),
-            child: GameListCard(
-              game: game,
-              onTap: () => onGameTap(game),
-            ),
-          ),
-        ),
       ],
     );
   }

@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/games/presentation/screens/games_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 import 'app_routes.dart';
@@ -34,6 +35,11 @@ abstract final class AppRouter {
             },
             child: const HomeScreen(),
           ),
+        ),
+        GoRoute(
+          path: AppRoutes.games,
+          name: 'games',
+          builder: (context, state) => const GamesScreen(isStandalone: true),
         ),
       ],
     );

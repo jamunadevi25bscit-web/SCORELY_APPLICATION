@@ -11,6 +11,7 @@ import 'package:scorely/app/theme/app_theme.dart';
 import 'package:scorely/core/constants/app_constants.dart';
 import 'package:scorely/core/services/storage_service.dart';
 import 'package:scorely/core/widgets/scorely_logo.dart';
+import 'package:scorely/features/games/data/sample_games.dart';
 import 'package:scorely/features/home/presentation/screens/home_screen.dart';
 import 'package:scorely/features/home/presentation/widgets/game_list_card.dart';
 import 'package:scorely/features/splash/presentation/screens/splash_screen.dart';
@@ -35,6 +36,22 @@ void main() {
     expect(dark.scaffoldBackgroundColor, AppColors.brownDark);
     expect(dark.colorScheme.onSurface, AppColors.cream);
     expect(dark.extension<ScorelyColors>(), isNotNull);
+  });
+
+  test('Catalog contains all 10 required traditional Indian games', () {
+    final names = SampleGames.all.map((game) => game.name).toList();
+    expect(names, [
+      'Pallanguzhi',
+      'Kabaddi',
+      'Kho-Kho',
+      'Gilli Danda',
+      'Lagori',
+      'Uriadi',
+      'Paramapadham',
+      'Daayakattai',
+      'Bambaram',
+      'Silambam',
+    ]);
   });
 
   testWidgets('Splash screen shows logo, name, tagline, and navigates home', (
@@ -68,7 +85,6 @@ void main() {
     await tester.pumpWidget(ScorelyApp(storage: storage, routerConfig: router));
     await tester.pumpAndSettle();
 
-    // Welcome message, logo, Featured Games, Explore button, navigation menu
     expect(find.byType(ScorelyLogo), findsWidgets);
     expect(find.text('Vanakkam! Welcome'), findsOneWidget);
     expect(find.text('Explore Games'), findsOneWidget);
@@ -77,21 +93,22 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
 
     // Search filters games in real time
-    await tester.enterText(find.byType(TextField), 'Dayakattam');
+    await tester.enterText(find.byType(TextField).first, 'Daayakattai');
     await tester.pumpAndSettle();
     expect(find.text('Matching Games (1)'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(GameListCard),
-        matching: find.text('Dayakattam'),
+        matching: find.text('Daayakattai'),
       ),
       findsOneWidget,
     );
 
-    // Explore button switches to Explore tab
+    // Explore button switches to GamesScreen (10 traditional games)
     await tester.tap(find.text('Explore Games'));
     await tester.pumpAndSettle();
-    expect(find.text('Explore Traditional Games'), findsOneWidget);
+    expect(find.text('Traditional Games'), findsOneWidget);
+    expect(find.text('10 of 10 heritage games'), findsOneWidget);
 
     // Bottom navigation switches to Scores tab
     await tester.tap(find.text('Scores'));
@@ -102,5 +119,31 @@ void main() {
     await tester.tap(find.byTooltip('Switch to dark mode'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Switch to light mode'), findsOneWidget);
+  });
+
+  testWidgets('GamesScreen displays all 10 games and toggles grid/list view', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await StorageService.init();
+    final router = AppRouter.createRouter(initialLocation: AppRoutes.games);
+
+    await tester.pumpWidget(ScorelyApp(storage: storage, routerConfig: router));
+    await tester.pumpAndSettle();
+
+    expect(find.text('10 of 10 heritage games'), findsOneWidget);
+
+    // Toggle to list view and verify all 10 game names appear when scrolled
+    await tester.tap(find.byTooltip('Switch to list view'));
+    await tester.pumpAndSettle();
+
+    for (final game in SampleGames.all) {
+      await tester.scrollUntilVisible(
+        find.text(game.name),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text(game.name), findsOneWidget);
+    }
   });
 }

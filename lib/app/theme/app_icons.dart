@@ -26,10 +26,15 @@ abstract final class AppIcons {
 
   // Games & metadata
   static const IconData grid = LucideIcons.layoutGrid;
+  static const IconData list = LucideIcons.list;
   static const IconData dice = LucideIcons.dices;
   static const IconData target = LucideIcons.target;
   static const IconData flame = LucideIcons.flame;
   static const IconData sparkles = LucideIcons.sparkles;
+  static const IconData layers = LucideIcons.layers;
+  static const IconData spin = LucideIcons.loaderPinwheel;
+  static const IconData martial = LucideIcons.swords;
+  static const IconData pot = LucideIcons.award;
   static const IconData users = LucideIcons.users;
   static const IconData clock = LucideIcons.clock;
   static const IconData mapPin = LucideIcons.mapPin;
