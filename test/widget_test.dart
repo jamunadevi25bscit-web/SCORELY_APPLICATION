@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:scorely/app/app.dart';
@@ -11,6 +12,7 @@ import 'package:scorely/core/constants/app_constants.dart';
 import 'package:scorely/core/services/storage_service.dart';
 import 'package:scorely/core/widgets/scorely_logo.dart';
 import 'package:scorely/features/home/presentation/screens/home_screen.dart';
+import 'package:scorely/features/home/presentation/widgets/game_list_card.dart';
 import 'package:scorely/features/splash/presentation/screens/splash_screen.dart';
 
 void main() {
@@ -50,14 +52,13 @@ void main() {
     expect(find.text(AppConstants.appName), findsOneWidget);
     expect(find.text('Discover. Play. Preserve.'), findsOneWidget);
 
-    // Wait for automatic navigation to HomeScreen
     await tester.pump(AppConstants.splashDuration);
     await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.byType(HomeScreen), findsOneWidget);
   });
 
-  testWidgets('SCORELY logo and theme preview render and toggle theme mode', (
+  testWidgets('Home screen renders welcome, search, featured games, and nav', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -67,16 +68,39 @@ void main() {
     await tester.pumpWidget(ScorelyApp(storage: storage, routerConfig: router));
     await tester.pumpAndSettle();
 
+    // Welcome message, logo, Featured Games, Explore button, navigation menu
     expect(find.byType(ScorelyLogo), findsWidgets);
-    expect(find.text(AppConstants.appName), findsWidgets);
-    expect(find.text('Orange'), findsOneWidget);
-    expect(find.text('Green'), findsOneWidget);
-    expect(find.text('Cream'), findsOneWidget);
-    expect(find.text('Brown'), findsOneWidget);
+    expect(find.text('Vanakkam! Welcome'), findsOneWidget);
+    expect(find.text('Explore Games'), findsOneWidget);
+    expect(find.text('Featured Games'), findsOneWidget);
+    expect(find.text('Pallanguzhi'), findsWidgets);
+    expect(find.byType(NavigationBar), findsOneWidget);
 
+    // Search filters games in real time
+    await tester.enterText(find.byType(TextField), 'Dayakattam');
+    await tester.pumpAndSettle();
+    expect(find.text('Matching Games (1)'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(GameListCard),
+        matching: find.text('Dayakattam'),
+      ),
+      findsOneWidget,
+    );
+
+    // Explore button switches to Explore tab
+    await tester.tap(find.text('Explore Games'));
+    await tester.pumpAndSettle();
+    expect(find.text('Explore Traditional Games'), findsOneWidget);
+
+    // Bottom navigation switches to Scores tab
+    await tester.tap(find.text('Scores'));
+    await tester.pumpAndSettle();
+    expect(find.text('Score Tracker'), findsOneWidget);
+
+    // Theme toggle still works
     await tester.tap(find.byTooltip('Switch to dark mode'));
     await tester.pumpAndSettle();
-
     expect(find.byTooltip('Switch to light mode'), findsOneWidget);
   });
 }
