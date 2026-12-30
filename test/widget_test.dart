@@ -7,11 +7,13 @@ import 'package:scorely/app/theme/app_colors.dart';
 import 'package:scorely/app/theme/app_theme.dart';
 import 'package:scorely/core/constants/app_constants.dart';
 import 'package:scorely/core/services/storage_service.dart';
+import 'package:scorely/core/widgets/scorely_logo.dart';
 
 void main() {
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
   });
+
   test('Light and dark themes configure orange, green, cream, and brown', () {
     final light = AppTheme.light;
     final dark = AppTheme.dark;
@@ -29,7 +31,7 @@ void main() {
     expect(dark.extension<ScorelyColors>(), isNotNull);
   });
 
-  testWidgets('SCORELY theme preview renders and toggles theme mode', (
+  testWidgets('SCORELY logo and theme preview render and toggle theme mode', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
@@ -38,7 +40,8 @@ void main() {
     await tester.pumpWidget(ScorelyApp(storage: storage));
     await tester.pumpAndSettle();
 
-    expect(find.text(AppConstants.appName), findsOneWidget);
+    expect(find.byType(ScorelyLogo), findsWidgets);
+    expect(find.text(AppConstants.appName), findsWidgets);
     expect(find.text('Orange'), findsOneWidget);
     expect(find.text('Green'), findsOneWidget);
     expect(find.text('Cream'), findsOneWidget);

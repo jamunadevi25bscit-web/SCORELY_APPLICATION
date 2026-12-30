@@ -1,6 +1,7 @@
 abstract final class AppConstants {
   static const String appName = 'SCORELY';
-  static const String appTagline = 'Your clean Flutter starter foundation';
+  static const String appTagline = 'Traditional Indian Games & Heritage';
+  static const String logoAssetPath = 'assets/images/scorely_logo.png';
 
   // Local storage keys
   static const String themeModeKey = 'scorely_theme_mode';

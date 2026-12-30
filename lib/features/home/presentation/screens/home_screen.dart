@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_icons.dart';
-import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_constants.dart';
+import '../../../../core/widgets/scorely_logo.dart';
 import '../../providers/app_state_provider.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -19,14 +19,7 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(AppIcons.trophy, color: theme.colorScheme.primary, size: 22),
-            const SizedBox(width: AppConstants.spacingSm),
-            const Text(AppConstants.appName),
-          ],
-        ),
+        title: const ScorelyLogoLockup(logoSize: 30),
         actions: [
           IconButton(
             tooltip: isDark ? 'Switch to light mode' : 'Switch to dark mode',
@@ -39,62 +32,34 @@ class HomeScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(AppConstants.spacingMd),
           children: [
-            // Hero brand & typography preview
+            // Hero logo & heritage identity showcase
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(AppConstants.spacingLg),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 52,
-                          height: 52,
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primaryContainer,
-                            borderRadius: BorderRadius.circular(
-                              AppConstants.radiusMd,
-                            ),
-                          ),
-                          child: Icon(
-                            AppIcons.palette,
-                            color: theme.colorScheme.onPrimaryContainer,
-                            size: AppIcons.md,
-                          ),
-                        ),
-                        const SizedBox(width: AppConstants.spacingMd),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Material 3 Theme',
-                                style: theme.textTheme.titleLarge,
-                              ),
-                              Text(
-                                'Plus Jakarta Sans & DM Sans',
-                                style: theme.textTheme.bodySmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Text(
-                          '100',
-                          style: AppTypography.tabularScore(
-                            theme.textTheme.headlineMedium?.copyWith(
-                              color: theme.colorScheme.secondary,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                    const ScorelyLogo(size: 132),
                     const SizedBox(height: AppConstants.spacingMd),
                     Text(
-                      'Warm cream surfaces, espresso brown ink, energetic orange actions, and fresh green highlights.',
+                      AppConstants.appName,
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        letterSpacing: 1.6,
+                      ),
+                    ),
+                    const SizedBox(height: AppConstants.spacingXs),
+                    Text(
+                      AppConstants.appTagline,
+                      textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
+                    ),
+                    const SizedBox(height: AppConstants.spacingMd),
+                    Text(
+                      'Inspired by Pachisi cross-boards, Pallanguzhi cowrie pits, '
+                      'Dayakattam brass dice, and South Indian kolam geometry.',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall,
                     ),
                   ],
                 ),
@@ -185,7 +150,7 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(height: AppConstants.spacingMd),
                     const TextField(
                       decoration: InputDecoration(
-                        hintText: 'Search scores or matches...',
+                        hintText: 'Search traditional games or scores...',
                         prefixIcon: Icon(AppIcons.search, size: AppIcons.sm),
                       ),
                     ),
@@ -219,7 +184,7 @@ class HomeScreen extends StatelessWidget {
         tooltip: 'Quick action',
         onPressed: () {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('SCORELY theme is ready!')),
+            const SnackBar(content: Text('SCORELY logo and theme are ready!')),
           );
         },
         child: const Icon(AppIcons.add),
