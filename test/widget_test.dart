@@ -3,11 +3,15 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:scorely/app/app.dart';
+import 'package:scorely/app/router/app_router.dart';
+import 'package:scorely/app/router/app_routes.dart';
 import 'package:scorely/app/theme/app_colors.dart';
 import 'package:scorely/app/theme/app_theme.dart';
 import 'package:scorely/core/constants/app_constants.dart';
 import 'package:scorely/core/services/storage_service.dart';
 import 'package:scorely/core/widgets/scorely_logo.dart';
+import 'package:scorely/features/home/presentation/screens/home_screen.dart';
+import 'package:scorely/features/splash/presentation/screens/splash_screen.dart';
 
 void main() {
   setUpAll(() {
@@ -31,13 +35,36 @@ void main() {
     expect(dark.extension<ScorelyColors>(), isNotNull);
   });
 
+  testWidgets('Splash screen shows logo, name, tagline, and navigates home', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await StorageService.init();
+    final router = AppRouter.createRouter(initialLocation: AppRoutes.splash);
+
+    await tester.pumpWidget(ScorelyApp(storage: storage, routerConfig: router));
+    await tester.pump(const Duration(milliseconds: 1200));
+
+    expect(find.byType(SplashScreen), findsOneWidget);
+    expect(find.byType(ScorelyLogo), findsOneWidget);
+    expect(find.text(AppConstants.appName), findsOneWidget);
+    expect(find.text('Discover. Play. Preserve.'), findsOneWidget);
+
+    // Wait for automatic navigation to HomeScreen
+    await tester.pump(AppConstants.splashDuration);
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
   testWidgets('SCORELY logo and theme preview render and toggle theme mode', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
     final storage = await StorageService.init();
+    final router = AppRouter.createRouter(initialLocation: AppRoutes.home);
 
-    await tester.pumpWidget(ScorelyApp(storage: storage));
+    await tester.pumpWidget(ScorelyApp(storage: storage, routerConfig: router));
     await tester.pumpAndSettle();
 
     expect(find.byType(ScorelyLogo), findsWidgets);

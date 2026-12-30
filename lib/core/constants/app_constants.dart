@@ -1,7 +1,8 @@
 abstract final class AppConstants {
   static const String appName = 'SCORELY';
-  static const String appTagline = 'Traditional Indian Games & Heritage';
+  static const String appTagline = 'Discover. Play. Preserve.';
   static const String logoAssetPath = 'assets/images/scorely_logo.png';
+  static const Duration splashDuration = Duration(milliseconds: 2200);
 
   // Local storage keys
   static const String themeModeKey = 'scorely_theme_mode';

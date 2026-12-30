@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -8,9 +9,14 @@ import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 
 class ScorelyApp extends StatelessWidget {
-  const ScorelyApp({super.key, required this.storage});
+  const ScorelyApp({
+    super.key,
+    required this.storage,
+    this.routerConfig,
+  });
 
   final StorageService storage;
+  final GoRouter? routerConfig;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +35,7 @@ class ScorelyApp extends StatelessWidget {
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             themeMode: appState.themeMode,
-            routerConfig: AppRouter.router,
+            routerConfig: routerConfig ?? AppRouter.router,
           );
         },
       ),
